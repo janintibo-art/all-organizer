@@ -18,10 +18,15 @@ class DiscoverScreen extends StatefulWidget {
   final bool series;
   final bool kidsOnly;
 
+  /// Genre TMDB déjà choisi, par exemple en arrivant d'une fiche dont on a
+  /// touché un genre : on entre directement filtré dessus.
+  final int? initialGenreId;
+
   const DiscoverScreen({
     super.key,
     this.series = false,
     this.kidsOnly = false,
+    this.initialGenreId,
   });
 
   @override
@@ -34,7 +39,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
 
   late bool _series = widget.series;
   String _sort = 'popularity.desc';
-  int? _genreId;
+  late int? _genreId = widget.initialGenreId;
   late bool _kidsOnly = widget.kidsOnly;
   String _search = '';
   bool _wishlistOnly = false;
